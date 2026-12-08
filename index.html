@@ -1,0 +1,1570 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070f">
+<title>CyberLab — Security Laboratory</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #09070f;
+    --surface: #13101b;
+    --border: #292034;
+    --purple: #a855f7;
+    --light: #c084fc;
+    --text: #f5f0fa;
+    --muted: #938a9f;
+    --green: #4ade80;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button { cursor: pointer; }
+
+.app { min-height: 100vh; }
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: #0d0a14;
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    padding: 0 8px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#a855f7,#6d28d9);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand h2 {
+    font: 700 21px 'Space Grotesk';
+}
+
+.brand h2 span { color: var(--light); }
+
+.brand small {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.nav-label {
+    color: #71677c;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 17px 10px 10px;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 4px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    font-size: 12px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #a855f71b;
+    color: var(--light);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 8px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 6px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    padding: 25px 35px 40px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.top-left, .top-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.menu-btn {
+    display: none;
+    padding: 9px 12px;
+    color: white;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.breadcrumb span { color: white; }
+
+.status {
+    border: 1px solid #4ade8033;
+    color: var(--green);
+    border-radius: 30px;
+    padding: 8px 12px;
+    font-size: 9px;
+}
+
+.avatar {
+    background: linear-gradient(135deg,#a855f7,#6d28d9);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* PAGE */
+
+.page { display: none; }
+.page.active { display: block; animation: fade .25s; }
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO */
+
+.hero {
+    padding: 38px;
+    min-height: 290px;
+    border: 1px solid #963cff38;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 90% 50%,#8b35f52b,transparent 45%),
+        linear-gradient(120deg,#181021,#100c18);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 23px;
+}
+
+.eyebrow {
+    color: var(--light);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.hero h1, .page-heading h1 {
+    font: 700 clamp(32px,4vw,47px)/1.15 'Space Grotesk';
+    letter-spacing: -1px;
+}
+
+.hero h1 span, .page-heading h1 span {
+    color: var(--light);
+}
+
+.hero p, .page-heading p {
+    color: var(--muted);
+    max-width: 480px;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 13px;
+}
+
+.primary-btn, .action-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    background: linear-gradient(135deg,#a855f7,#7c3aed);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.hero-graphic {
+    position: absolute;
+    right: 90px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 175px;
+    height: 175px;
+    display: grid;
+    place-items: center;
+}
+
+.circle {
+    position: absolute;
+    border: 1px solid #a855f755;
+    border-radius: 50%;
+}
+
+.circle.one {
+    width: 170px;
+    height: 170px;
+    border-top-color: var(--light);
+    animation: spin 18s linear infinite;
+}
+
+.circle.two {
+    width: 125px;
+    height: 125px;
+    border-bottom-color: var(--light);
+    animation: spin 12s linear infinite reverse;
+}
+
+.shield {
+    font-size: 75px;
+    color: var(--light);
+    text-shadow: 0 0 30px #a855f799;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* STATS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 13px;
+    margin-bottom: 35px;
+}
+
+.stat-card, .tool-card, .learning-card, .workspace-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.stat-card { padding: 19px; }
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-card h2 {
+    font: 700 27px 'Space Grotesk';
+    margin: 12px 0 3px;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* SECTION */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 17px;
+}
+
+.section-heading h2 {
+    font: 600 18px 'Space Grotesk';
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.text-btn {
+    border: 0;
+    background: none;
+    color: var(--light);
+    font-size: 11px;
+}
+
+/* CARDS */
+
+.tool-grid, .learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+
+.tool-card, .learning-card {
+    padding: 19px;
+    transition: .2s;
+}
+
+.tool-card { cursor: pointer; }
+
+.tool-card:hover, .learning-card:hover {
+    transform: translateY(-3px);
+    border-color: #a855f777;
+    background: #1b1526;
+}
+
+.tool-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.purple { background: #a855f71e; color: #c084fc; }
+.blue { background: #3b82f61e; color: #60a5fa; }
+.pink { background: #ec48991e; color: #f472b6; }
+.green { background: #22c55e1e; color: #4ade80; }
+
+.category {
+    color: var(--light);
+    font-size: 8px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.tool-card h3, .learning-card h3 {
+    font-size: 14px;
+    margin: 9px 0;
+}
+
+.tool-card p, .learning-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.card-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 13px;
+    margin-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--light);
+}
+
+/* CHECKLIST */
+
+.checklist-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 17px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+}
+
+.check-item:last-child { border: none; }
+.check-item input { accent-color: var(--purple); }
+.check-item.done span { text-decoration: line-through; color: var(--muted); }
+
+/* OTHER PAGES */
+
+.page-heading { margin: 25px 0; }
+.page-heading h1 { font-size: 36px; }
+
+.search-box {
+    display: flex;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    background: transparent;
+    color: white;
+    border: 0;
+    outline: none;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 12px;
+}
+
+.learning-number {
+    color: #766182;
+    font: 700 25px 'Space Grotesk';
+    margin-bottom: 12px;
+}
+
+.learning-card > span {
+    display: block;
+    color: var(--light);
+    font-size: 9px;
+    margin-top: 15px;
+}
+
+/* WORKSPACE */
+
+.workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.back-btn, .secondary-btn {
+    background: #1a1522;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.workspace-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.workspace-title .tool-icon { margin: 0; }
+.workspace-title h1 { font: 600 23px 'Space Grotesk'; }
+.workspace-title p { color: var(--muted); font-size: 11px; margin-top: 5px; }
+
+.workspace-card {
+    padding: 23px;
+    max-width: 850px;
+}
+
+.field { margin-bottom: 18px; }
+
+.field label {
+    display: block;
+    color: #c8bfd1;
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.field input, .field textarea {
+    width: 100%;
+    background: #0b0910;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 13px;
+    border-radius: 9px;
+    outline: none;
+    font-size: 12px;
+}
+
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--purple); }
+
+.button-group { display: flex; flex-wrap: wrap; gap: 9px; }
+
+.result-box {
+    margin-top: 16px;
+    padding: 15px;
+    background: #0b0910;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--light);
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.strength-meter {
+    height: 7px;
+    background: #292232;
+    border-radius: 20px;
+    margin: 13px 0;
+    overflow: hidden;
+}
+
+.strength-meter div {
+    height: 100%;
+    width: 0;
+    background: var(--purple);
+    transition: .3s;
+}
+
+.strength-label { color: var(--light); font-size: 12px; }
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px;
+    margin-top: 9px;
+    border: 1px solid var(--border);
+    background: #0b0910;
+    border-radius: 9px;
+    color: white;
+    font-size: 12px;
+}
+
+.quiz-option:hover { border-color: var(--purple); }
+.quiz-option:disabled { cursor: default; }
+
+.quiz-feedback {
+    margin-top: 15px;
+    padding: 13px;
+    background: #a855f713;
+    color: var(--light);
+    font-size: 12px;
+    line-height: 1.8;
+    border-radius: 9px;
+}
+
+/* FOOTER */
+
+.footer {
+    border-top: 1px solid var(--border);
+    margin-top: 45px;
+    padding-top: 19px;
+    display: flex;
+    justify-content: space-between;
+    color: #71677c;
+    font-size: 10px;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    z-index: 99;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%,20px);
+    opacity: 0;
+    pointer-events: none;
+    background: #21172d;
+    border: 1px solid #a855f766;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-size: 11px;
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+/* MOBILE */
+
+@media (min-width: 1100px) {
+    .tool-grid { grid-template-columns: repeat(4,1fr); }
+}
+
+@media (max-width: 800px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); box-shadow: 20px 0 50px #0009; }
+    .main { margin-left: 0; padding: 20px; }
+    .menu-btn { display: block; }
+    .hero-graphic { right: 10px; opacity: .3; }
+}
+
+@media (max-width: 520px) {
+    .main { padding: 17px 15px 30px; }
+    .hero { padding: 25px 20px; min-height: 285px; }
+    .hero h1 { font-size: 35px; }
+    .hero-graphic { right: -50px; opacity: .17; }
+    .stats-grid { gap: 8px; }
+    .stat-card { padding: 12px 9px; }
+    .stat-top { font-size: 9px; }
+    .stat-card h2 { font-size: 22px; }
+    .stat-card small { font-size: 8px; }
+    .tool-grid, .learning-grid { gap: 9px; }
+    .tool-card, .learning-card { padding: 13px; }
+    .tool-card h3, .learning-card h3 { font-size: 12px; }
+    .tool-card p, .learning-card p { font-size: 10px; }
+    .workspace-card { padding: 16px; }
+    .footer { flex-direction: column; gap: 8px; }
+}
+
+@media (max-width: 340px) {
+    .tool-grid, .learning-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+            <h2>Cyber<span>Lab</span></h2>
+            <small>SECURITY LABORATORY</small>
+        </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <button class="nav-item active" data-page="dashboard">⌂ Dashboard</button>
+    <button class="nav-item" data-page="tools">▦ Security Tools</button>
+    <button class="nav-item" data-page="learning">◈ Learning Center</button>
+
+    <div class="nav-label">TOOLS</div>
+
+    <button class="nav-item" data-tool="password">♙ Password Analyzer</button>
+    <button class="nav-item" data-tool="hash">⌘ SHA-256 Generator</button>
+    <button class="nav-item" data-tool="url">◎ URL Analyzer</button>
+    <button class="nav-item" data-tool="quiz">◇ Phishing Quiz</button>
+
+    <div class="sidebar-bottom">
+        <span class="dot"></span> Learning environment active
+        <br><br>CyberLab v1.0.0
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="topbar">
+    <div class="top-left">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="breadcrumb">Workspace / <span id="breadcrumb">Dashboard</span></div>
+    </div>
+
+    <div class="top-right">
+        <div class="status"><span class="dot"></span> ONLINE</div>
+        <div class="avatar">C</div>
+    </div>
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboardPage">
+
+    <div class="hero">
+        <div class="eyebrow">✦ CYBERSECURITY LEARNING ENVIRONMENT</div>
+
+        <h1>Learn. Analyze.<br><span>Protect.</span></h1>
+
+        <p>
+            Explore cybersecurity tools, understand digital threats,
+            and improve your security knowledge through an
+            interactive laboratory.
+        </p>
+
+        <button class="primary-btn" data-goto="tools">
+            Explore Laboratory ↗
+        </button>
+
+        <div class="hero-graphic">
+            <div class="circle one"></div>
+            <div class="circle two"></div>
+            <div class="shield">⬡</div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">Available Tools <span>⌘</span></div>
+            <h2>04</h2>
+            <small>Interactive security tools</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">Learning Modules <span>◈</span></div>
+            <h2>04</h2>
+            <small>Cybersecurity topics</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">Security Checklist <span>✓</span></div>
+            <h2 id="checkCount">00/06</h2>
+            <small>Completed tasks</small>
+        </div>
+
+    </div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Security Laboratory</h2>
+            <p>Choose a tool to get started.</p>
+        </div>
+        <button class="text-btn" data-goto="tools">View all ↗</button>
+    </div>
+
+    <div class="tool-grid" id="dashboardTools"></div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Security Checklist</h2>
+            <p>Improve your everyday digital security.</p>
+        </div>
+        <span class="category" id="progressLabel">0% Complete</span>
+    </div>
+
+    <div class="checklist-card" id="checklist"></div>
+
+</section>
+
+<!-- TOOLS -->
+
+<section class="page" id="toolsPage">
+
+    <div class="page-heading">
+        <div class="eyebrow">CYBERLAB / TOOLS</div>
+        <h1>Security <span>Tools</span></h1>
+        <p>Practical tools for learning digital security.</p>
+    </div>
+
+    <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="toolSearch" placeholder="Search security tools...">
+    </div>
+
+    <div class="tool-grid" id="allTools"></div>
+
+</section>
+
+<!-- LEARNING -->
+
+<section class="page" id="learningPage">
+
+    <div class="page-heading">
+        <div class="eyebrow">CYBERLAB / KNOWLEDGE</div>
+        <h1>Learning <span>Center</span></h1>
+        <p>Understand the fundamentals of cybersecurity.</p>
+    </div>
+
+    <div class="learning-grid">
+
+        <article class="learning-card">
+            <div class="learning-number">01</div>
+            <div class="tool-icon purple">♙</div>
+            <h3>Password Security</h3>
+            <p>Learn why strong, unique passwords matter and how password managers help protect accounts.</p>
+            <span>BEGINNER · 5 MIN</span>
+        </article>
+
+        <article class="learning-card">
+            <div class="learning-number">02</div>
+            <div class="tool-icon blue">⌘</div>
+            <h3>Cryptography Basics</h3>
+            <p>Understand hashing, encryption, and how digital information can be protected.</p>
+            <span>BEGINNER · 8 MIN</span>
+        </article>
+
+        <article class="learning-card">
+            <div class="learning-number">03</div>
+            <div class="tool-icon pink">◎</div>
+            <h3>Web Security</h3>
+            <p>Discover HTTPS, suspicious links, domain names, and safe browsing habits.</p>
+            <span>BEGINNER · 7 MIN</span>
+        </article>
+
+        <article class="learning-card">
+            <div class="learning-number">04</div>
+            <div class="tool-icon green">◇</div>
+            <h3>Phishing Awareness</h3>
+            <p>Recognize social engineering techniques and suspicious messages.</p>
+            <span>BEGINNER · 6 MIN</span>
+        </article>
+
+    </div>
+
+    <div class="result-box">
+        ETHICAL CYBERSECURITY
+
+        Practice only on systems you own or have explicit permission to test.
+    </div>
+
+</section>
+
+<!-- WORKSPACE -->
+
+<section class="page" id="workspacePage">
+
+    <div class="workspace-header">
+        <button class="back-btn" id="backBtn">← Back to tools</button>
+        <span class="category">CYBERLAB MODULE</span>
+    </div>
+
+    <div class="workspace-title">
+        <div class="tool-icon purple" id="workspaceIcon">⌘</div>
+        <div>
+            <h1 id="workspaceName">Security Tool</h1>
+            <p id="workspaceDesc">Tool description</p>
+        </div>
+    </div>
+
+    <div class="workspace-card" id="workspaceContent"></div>
+
+</section>
+
+<footer class="footer">
+    <span>© 2026 CyberLab. Educational purposes only.</span>
+    <span>Learn responsibly. Stay secure.</span>
+</footer>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =================================
+   CYBERLAB JAVASCRIPT
+================================= */
+
+const $ = selector => document.querySelector(selector);
+
+const tools = [
+    {
+        id: 'password',
+        name: 'Password Analyzer',
+        description: 'Analyze password strength locally.',
+        icon: '♙',
+        category: 'SECURITY',
+        color: 'purple'
+    },
+    {
+        id: 'hash',
+        name: 'SHA-256 Generator',
+        description: 'Generate SHA-256 hashes from text.',
+        icon: '⌘',
+        category: 'CRYPTOGRAPHY',
+        color: 'blue'
+    },
+    {
+        id: 'url',
+        name: 'URL Analyzer',
+        description: 'Check suspicious URL indicators.',
+        icon: '◎',
+        category: 'WEB SECURITY',
+        color: 'pink'
+    },
+    {
+        id: 'quiz',
+        name: 'Phishing Quiz',
+        description: 'Test your phishing awareness.',
+        icon: '◇',
+        category: 'AWARENESS',
+        color: 'green'
+    }
+];
+
+/* NAVIGATION */
+
+const pages = {
+    dashboard: 'dashboardPage',
+    tools: 'toolsPage',
+    learning: 'learningPage',
+    workspace: 'workspacePage'
+};
+
+function navigate(page) {
+    if (!pages[page]) return;
+
+    Object.values(pages).forEach(id => {
+        document.getElementById(id).classList.remove('active');
+    });
+
+    document.getElementById(pages[page]).classList.add('active');
+
+    document.querySelectorAll('[data-page]').forEach(button => {
+        button.classList.toggle('active', button.dataset.page === page);
+    });
+
+    const names = {
+        dashboard: 'Dashboard',
+        tools: 'Security Tools',
+        learning: 'Learning Center',
+        workspace: 'Tool Workspace'
+    };
+
+    $('#breadcrumb').textContent = names[page];
+    $('#sidebar').classList.remove('open');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('[data-page]').forEach(button => {
+    button.addEventListener('click', () => navigate(button.dataset.page));
+});
+
+document.querySelectorAll('[data-goto]').forEach(button => {
+    button.addEventListener('click', () => navigate(button.dataset.goto));
+});
+
+$('#menuBtn').addEventListener('click', () => {
+    $('#sidebar').classList.toggle('open');
+});
+
+/* TOOL CARDS */
+
+function createCard(tool) {
+    const card = document.createElement('article');
+    card.className = 'tool-card';
+
+    const icon = document.createElement('div');
+    icon.className = `tool-icon ${tool.color}`;
+    icon.textContent = tool.icon;
+
+    const category = document.createElement('span');
+    category.className = 'category';
+    category.textContent = tool.category;
+
+    const title = document.createElement('h3');
+    title.textContent = tool.name;
+
+    const desc = document.createElement('p');
+    desc.textContent = tool.description;
+
+    const footer = document.createElement('div');
+    footer.className = 'card-footer';
+    footer.textContent = 'Open tool ↗';
+
+    card.append(icon, category, title, desc, footer);
+
+    card.addEventListener('click', () => openTool(tool.id));
+
+    return card;
+}
+
+function renderTools(list, target) {
+    const grid = $(target);
+    grid.replaceChildren();
+
+    if (!list.length) {
+        const message = document.createElement('p');
+        message.textContent = 'No tools found.';
+        grid.appendChild(message);
+        return;
+    }
+
+    list.forEach(tool => grid.appendChild(createCard(tool)));
+}
+
+renderTools(tools, '#dashboardTools');
+renderTools(tools, '#allTools');
+
+$('#toolSearch').addEventListener('input', event => {
+    const keyword = event.target.value.toLowerCase().trim();
+
+    const filtered = tools.filter(tool =>
+        `${tool.name} ${tool.description} ${tool.category}`
+            .toLowerCase().includes(keyword)
+    );
+
+    renderTools(filtered, '#allTools');
+});
+
+/* WORKSPACE HELPERS */
+
+function element(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+}
+
+function field(label, id, placeholder, multiline = false) {
+    const wrapper = element('div', 'field');
+    const title = element('label', '', label);
+    title.htmlFor = id;
+
+    const input = document.createElement(multiline ? 'textarea' : 'input');
+    input.id = id;
+    input.placeholder = placeholder;
+
+    wrapper.append(title, input);
+    return { wrapper, input };
+}
+
+function button(text, callback, className = 'action-btn') {
+    const btn = element('button', className, text);
+    btn.type = 'button';
+    btn.addEventListener('click', callback);
+    return btn;
+}
+
+function resultBox(text = '') {
+    return element('div', 'result-box', text);
+}
+
+const renderers = {
+    password: passwordTool,
+    hash: hashTool,
+    url: urlTool,
+    quiz: quizTool
+};
+
+function openTool(id) {
+    const tool = tools.find(item => item.id === id);
+    if (!tool) return;
+
+    $('#workspaceIcon').textContent = tool.icon;
+    $('#workspaceIcon').className = `tool-icon ${tool.color}`;
+    $('#workspaceName').textContent = tool.name;
+    $('#workspaceDesc').textContent = tool.description;
+
+    const content = $('#workspaceContent');
+    content.replaceChildren();
+
+    navigate('workspace');
+    renderers[id](content);
+
+    $('#breadcrumb').textContent = tool.name;
+}
+
+$('#backBtn').addEventListener('click', () => navigate('tools'));
+
+/* PASSWORD ANALYZER */
+
+function passwordTool(container) {
+    const input = field('Sample password', 'passwordInput', 'Enter a password...');
+    input.input.type = 'password';
+    input.input.autocomplete = 'off';
+
+    const toggle = button('Show password', () => {
+        const hidden = input.input.type === 'password';
+        input.input.type = hidden ? 'text' : 'password';
+        toggle.textContent = hidden ? 'Hide password' : 'Show password';
+    }, 'secondary-btn');
+
+    const meter = element('div', 'strength-meter');
+    const fill = element('div');
+    meter.appendChild(fill);
+
+    const label = element('p', 'strength-label', 'Waiting for input...');
+    const result = resultBox('Your analysis will appear here.');
+
+    input.input.addEventListener('input', () => {
+        const value = input.input.value;
+
+        if (!value) {
+            fill.style.width = '0';
+            label.textContent = 'Waiting for input...';
+            result.textContent = 'Your analysis will appear here.';
+            return;
+        }
+
+        const analysis = analyzePassword(value);
+        fill.style.width = (analysis.score * 20) + '%';
+        fill.style.background = analysis.color;
+        label.textContent = analysis.label + ' · ' + analysis.score + '/5';
+        result.textContent = analysis.feedback.join('\n');
+    });
+
+    container.append(
+        input.wrapper,
+        toggle,
+        meter,
+        label,
+        result,
+        element('p', '', 'Privacy: This tool works locally in your browser and does not send or save your password.')
+    );
+
+    container.lastChild.style.cssText =
+        'font-size:10px;color:var(--muted);margin-top:15px;line-height:1.7';
+}
+
+function analyzePassword(password) {
+    const tests = [
+        [password.length >= 12, 'At least 12 characters'],
+        [/[a-z]/.test(password), 'Lowercase letters'],
+        [/[A-Z]/.test(password), 'Uppercase letters'],
+        [/[0-9]/.test(password), 'Numbers'],
+        [/[^a-zA-Z0-9]/.test(password), 'Special characters']
+    ];
+
+    let score = tests.filter(test => test[0]).length;
+
+    const common = [
+        'password', 'password123', '12345678',
+        'qwerty123', 'admin123'
+    ];
+
+    const warning = common.includes(password.toLowerCase());
+
+    if (warning) score = Math.min(score, 1);
+
+    const labels = [
+        'Very weak', 'Weak', 'Fair',
+        'Good', 'Strong', 'Very strong'
+    ];
+
+    const colors = [
+        '#ef4444', '#ef4444', '#f59e0b',
+        '#eab308', '#4ade80', '#22c55e'
+    ];
+
+    const feedback = tests.map(test =>
+        (test[0] ? '✓ ' : '• ') + test[1]
+    );
+
+    if (warning) feedback.unshift('⚠ Common password pattern detected.');
+
+    return {
+        score,
+        label: labels[score],
+        color: colors[score],
+        feedback
+    };
+}
+
+/* SHA-256 */
+
+function hashTool(container) {
+    const input = field('Text to hash', 'hashInput', 'Enter text...', true);
+    const output = resultBox('SHA-256 output will appear here.');
+
+    const generate = button('Generate SHA-256', async () => {
+        if (!input.input.value) return showToast('Enter some text first.');
+
+        if (!window.crypto?.subtle) {
+            output.textContent = 'Web Crypto unavailable. Use HTTPS or localhost.';
+            return;
+        }
+
+        generate.disabled = true;
+        generate.textContent = 'Generating...';
+
+        try {
+            const data = new TextEncoder().encode(input.input.value);
+            const hash = await crypto.subtle.digest('SHA-256', data);
+
+            output.textContent = Array.from(new Uint8Array(hash))
+                .map(byte => byte.toString(16).padStart(2, '0'))
+                .join('');
+
+            showToast('Hash generated!');
+        } catch {
+            output.textContent = 'Unable to generate hash.';
+        } finally {
+            generate.disabled = false;
+            generate.textContent = 'Generate SHA-256';
+        }
+    });
+
+    const copy = button('Copy hash', () => copyText(output.textContent), 'secondary-btn');
+
+    const group = element('div', 'button-group');
+    group.append(generate, copy);
+
+    container.append(input.wrapper, group, output);
+}
+
+/* URL ANALYZER */
+
+function urlTool(container) {
+    const input = field('Website URL', 'urlInput', 'https://example.com');
+    const output = resultBox('Enter a URL to inspect its structure.');
+
+    const analyze = button('Analyze URL', () => {
+        const raw = input.input.value.trim();
+
+        if (!raw) return showToast('Enter a URL first.');
+
+        output.textContent = inspectURL(raw).join('\n');
+    });
+
+    const note = element(
+        'p', '',
+        'Local heuristic analysis only. This tool does not visit websites or guarantee that a URL is safe.'
+    );
+
+    note.style.cssText = 'font-size:10px;color:var(--muted);margin-top:15px;line-height:1.8';
+
+    container.append(input.wrapper, analyze, output, note);
+}
+
+function inspectURL(raw) {
+    let url;
+
+    try {
+        const candidate = /^[a-zA-Z][a-zA-Z\d+.-]*:/.test(raw)
+            ? raw : 'https://' + raw;
+
+        url = new URL(candidate);
+
+        if (!['https:', 'http:'].includes(url.protocol)) {
+            return ['Unsupported URL protocol.'];
+        }
+    } catch {
+        return ['Invalid URL format.'];
+    }
+
+    const warnings = [];
+    const host = url.hostname.toLowerCase();
+
+    if (url.protocol !== 'https:') warnings.push('No HTTPS connection.');
+    if (url.username || url.password) warnings.push('Embedded URL credentials.');
+    if (host.startsWith('xn--') || host.includes('.xn--')) warnings.push('Punycode domain detected.');
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) warnings.push('IP address used as hostname.');
+    if (['bit.ly','tinyurl.com','t.co','is.gd','shorturl.at'].includes(host)) warnings.push('URL shortening service.');
+    if (host.split('.').length > 4) warnings.push('Deep subdomain structure.');
+    if (host.length > 50) warnings.push('Unusually long hostname.');
+    if (url.search.length > 150) warnings.push('Long query string.');
+
+    const words = ['login','verify','account','secure','password','update'];
+    const found = words.filter(word =>
+        (host + url.pathname + url.search).toLowerCase().includes(word)
+    );
+
+    if (found.length) warnings.push('Sensitive-themed keywords: ' + found.join(', '));
+
+    return [
+        'URL: ' + url.href,
+        'Domain: ' + host,
+        'Protocol: ' + url.protocol,
+        '',
+        'ANALYSIS',
+        warnings.length
+            ? '⚠ ' + warnings.length + ' indicator(s) found:'
+            : 'No listed indicators detected.',
+        ...warnings.map(item => '• ' + item),
+        '',
+        'A clean result does not prove a website is safe.'
+    ];
+}
+
+/* PHISHING QUIZ */
+
+const questions = [
+    {
+        q: 'You receive an unexpected bank email asking you to verify your account through an unfamiliar link. What should you do?',
+        options: [
+            'Click immediately',
+            'Send account details',
+            'Visit the official bank website independently',
+            'Forward the email'
+        ],
+        answer: 2,
+        explanation: 'Visit the official website directly rather than using an unexpected link.'
+    },
+    {
+        q: 'Which is a phishing warning sign?',
+        options: [
+            'Urgent requests for credentials',
+            'A familiar bookmark',
+            'An expected message',
+            'An offline document'
+        ],
+        answer: 0,
+        explanation: 'Urgency combined with credential requests is a common warning sign.'
+    },
+    {
+        q: 'Does HTTPS automatically mean a website is trustworthy?',
+        options: [
+            'Yes',
+            'No, malicious websites can also use HTTPS',
+            'Only on mobile',
+            'Only with a logo'
+        ],
+        answer: 1,
+        explanation: 'HTTPS protects the connection, not the legitimacy of the website.'
+    },
+    {
+        q: 'What should you do with an unexpected attachment?',
+        options: [
+            'Open it immediately',
+            'Disable antivirus',
+            'Verify it with the sender independently',
+            'Share it'
+        ],
+        answer: 2,
+        explanation: 'Verify unexpected attachments using a trusted communication channel.'
+    },
+    {
+        q: 'You entered your password on a suspected phishing website. What next?',
+        options: [
+            'Ignore it',
+            'Change it through the official service and enable MFA',
+            'Share it',
+            'Keep using it'
+        ],
+        answer: 1,
+        explanation: 'Change the affected password and review your account security.'
+    }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let answered = false;
+
+function quizTool(container) {
+    quizIndex = 0;
+    quizScore = 0;
+    answered = false;
+    showQuestion(container);
+}
+
+function showQuestion(container) {
+    container.replaceChildren();
+
+    if (quizIndex >= questions.length) {
+        const percent = Math.round(quizScore / questions.length * 100);
+
+        container.append(
+            element('h2', '', 'Quiz Completed!'),
+            resultBox(`Your score: ${quizScore}/${questions.length}\n${percent}%`),
+            element('p', '', percent >= 80
+                ? 'Excellent! You understand the warning signs.'
+                : 'Good effort! Keep learning and try again.')
+        );
+
+        container.appendChild(button('Try Again', () => quizTool(container)));
+        return;
+    }
+
+    const question = questions[quizIndex];
+
+    container.append(
+        element('span', 'category', `QUESTION ${quizIndex + 1} OF ${questions.length}`)
+    );
+
+    const title = element('h3', '', question.q);
+    title.style.cssText = 'margin:20px 0;line-height:1.7';
+
+    const progress = element('div', 'strength-meter');
+    const fill = element('div');
+    fill.style.width = `${quizIndex / questions.length * 100}%`;
+    progress.appendChild(fill);
+
+    const options = element('div');
+    const feedback = element('div', 'quiz-feedback');
+    feedback.hidden = true;
+
+    question.options.forEach((option, index) => {
+        const btn = button(
+            String.fromCharCode(65 + index) + '. ' + option,
+            () => {
+                if (answered) return;
+
+                answered = true;
+
+                const correct = index === question.answer;
+                if (correct) quizScore++;
+
+                Array.from(options.children).forEach((item, i) => {
+                    item.disabled = true;
+
+                    if (i === question.answer) {
+                        item.style.borderColor = '#4ade80';
+                    }
+                });
+
+                if (!correct) btn.style.borderColor = '#ef4444';
+
+                feedback.hidden = false;
+                feedback.textContent =
+                    (correct ? '✓ Correct! ' : '✕ Not quite. ') +
+                    question.explanation;
+
+                next.style.display = 'block';
+            },
+            'quiz-option'
+        );
+
+        options.appendChild(btn);
+    });
+
+    const next = button(
+        quizIndex === questions.length - 1
+            ? 'View Results →'
+            : 'Next Question →',
+        () => {
+            quizIndex++;
+            answered = false;
+            showQuestion(container);
+        }
+    );
+
+    next.style.display = 'none';
+
+    container.append(title, progress, options, feedback, next);
+}
+
+/* CHECKLIST */
+
+const checklistItems = [
+    'Use a unique password for every account.',
+    'Enable multi-factor authentication.',
+    'Keep your operating system updated.',
+    'Avoid suspicious links and attachments.',
+    'Review app permissions regularly.',
+    'Back up important files.'
+];
+
+function loadChecklist() {
+    try {
+        const data = JSON.parse(localStorage.getItem('cyberlab-checklist') || '[]');
+        return Array.isArray(data)
+            ? data.filter(i => Number.isInteger(i) && i >= 0 && i < checklistItems.length)
+            : [];
+    } catch {
+        return [];
+    }
+}
+
+let completed = loadChecklist();
+
+function renderChecklist() {
+    const container = $('#checklist');
+    container.replaceChildren();
+
+    checklistItems.forEach((item, index) => {
+        const label = element('label', 'check-item');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = completed.includes(index);
+
+        const text = element('span', '', item);
+
+        if (checkbox.checked) label.classList.add('done');
+
+        checkbox.addEventListener('change', () => {
+            if (checkbox.checked) {
+                if (!completed.includes(index)) completed.push(index);
+            } else {
+                completed = completed.filter(i => i !== index);
+            }
+
+            try {
+                localStorage.setItem('cyberlab-checklist', JSON.stringify(completed));
+            } catch {
+                showToast('Progress could not be saved.');
+            }
+
+            renderChecklist();
+        });
+
+        label.append(checkbox, text);
+        container.appendChild(label);
+    });
+
+    const count = completed.length;
+    const percent = Math.round(count / checklistItems.length * 100);
+
+    $('#checkCount').textContent =
+        String(count).padStart(2, '0') + '/06';
+
+    $('#progressLabel').textContent = percent + '% Complete';
+}
+
+/* CLIPBOARD */
+
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        showToast('Copied to clipboard!');
+    } catch {
+        showToast('Clipboard unavailable. Copy manually.');
+    }
+}
+
+/* NOTIFICATIONS */
+
+let toastTimer;
+
+function showToast(message) {
+    const toast = $('#toast');
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2300);
+}
+
+/* INITIALIZATION */
+
+renderChecklist();
+
+console.log('CyberLab initialized successfully.');
+</script>
+
+</body>
+</html>
